@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  abiotic-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: localhost/abiotic-factor-server:latest
+    container_name: abiotic_dedicated
+    restart: always
+    environment:
+      - MAX_PLAYERS=4
+      - PORT=7777
+      - QUERY_PORT=27015
+      - WORLD_NAME=Cascade
+      - SERVER_PASSWORD=coucou123
+      - SERVER_NAME=Genchoubidiou
+      - USE_TCP=true
+    volumes:
+      # Change the host path to your TrueNAS dataset location
+      - /mnt/pools/apps/abiotic/data:/home/abiotic/abioticserver
+    ports:
+      - "7777:7777/udp"
+      - "7777:7777/tcp"
+      - "27015:27015/udp"
+      - "27015:27015/tcp"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
